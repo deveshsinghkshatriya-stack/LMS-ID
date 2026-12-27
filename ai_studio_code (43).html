@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LMS ID</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--tx:#15251e;--line:#c9d6d0;--ac:#0b6b4f;--red:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#18221e;--tx:#e6eee9;--line:#33433b;--ac:#23815f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--tx);font:15px system-ui,'Noto Sans Devanagari',sans-serif}
+main{max-width:1100px;margin:auto}
+header{background:var(--ac);color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:12px}
+h1{margin:0;font-size:26px}
+h2{margin:0 0 10px;font-size:17px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+#dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#dash section{border-top:4px solid var(--ac)}
+#dash b{display:block;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+input:not([type=checkbox]),select{display:block;width:100%;padding:8px;margin-top:3px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--tx);font:inherit}
+button{padding:8px 14px;border:0;border-radius:5px;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+button.del{background:var(--red)}
+button.sec{background:#5c6b64}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row>input:not([type=checkbox]),.row>select{width:auto;flex:1;min-width:180px;margin:0}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+#modalBg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+#modalBg.open{display:flex}
+#modalBox{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;max-width:400px;width:100%;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#modalBox p{margin:0 0 14px;line-height:1.45}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--tx);color:var(--card);padding:10px 14px;border-radius:6px;display:none;z-index:100;max-width:90vw;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>LMS ID</h1>जिला कबीरधाम, छत्तीसगढ़</header>
+<div id="dash"></div>
+
+<section>
+<h2>नई एंट्री</h2>
+<form id="form">
+<div class="grid" id="inputs"></div>
+<div class="row">
+<button type="submit" id="saveBtn"></button>
+<button type="button" class="sec" onclick="edit=-1;drawForm()">फ़ॉर्म साफ़ करें</button>
+</div>
+</form>
+</section>
+
+<section>
+<h2>सेव, Excel, CSV और बैकअप</h2>
+<div class="row">
+<label><input type="checkbox" id="auto"> ऑटो सेव</label>
+<button type="button" onclick="save()">सेव करें (मैनुअल)</button>
+<button type="button" onclick="excel(false)">Excel डाउनलोड</button>
+<button type="button" class="sec" onclick="excel(true)">ब्लैंक Excel (ड्रॉपडाउन)</button>
+<button type="button" onclick="downloadCSV()">CSV डाउनलोड</button>
+<button type="button" onclick="backup()">बैकअप लें</button>
+<label>बैकअप रिस्टोर: <input type="file" accept=".json" onchange="restore(this)"></label>
+</div>
+<div id="msg" role="status" style="margin-top:8px"></div>
+</section>
+
+<section>
+<h2>फ़ील्ड जोड़ें या हटाएँ</h2>
+<div class="row">
+<input id="fname" placeholder="नए फ़ील्ड का नाम">
+<input id="fopts" placeholder="ड्रॉप डाउन विकल्प, कॉमा से (वैकल्पिक)">
+<button type="button" onclick="addField()">फ़ील्ड जोड़ें</button>
+</div>
+<div class="row">
+<select id="delSel"></select>
+<button type="button" class="del" onclick="delField()">फ़ील्ड हटाएँ</button>
+</div>
+</section>
+
+<section>
+<h2>ID सूची</h2>
+<input id="search" placeholder="नाम, ईमेल या मोबाइल से खोजें" oninput="drawTable()">
+<div class="wrap"><table id="table"></table></div>
+</section>
+</main>
+
+<div id="modalBg" role="dialog" aria-modal="true">
+  <div id="modalBox">
+    <p id="modalTxt"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:0">
+      <button type="button" class="sec" id="modalNo">रद्द करें</button>
+      <button type="button" class="del" id="modalYes">हाँ, जारी रखें</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const KEY='lms_id_v1';
+const REMARKS=['IN HOUSE OPERATOR RECERTIFICATION','UCL OPERATOR RECERTIFICATION'];
+const DEF=[
+ {n:'First Name',req:1},
+ {n:'Last Name'},
+ {n:'Email ID',t:'email',req:1},
+ {n:'Mobile no.',t:'tel',req:1},
+ {n:'State',o:['CHHATTISGARH']},
+ {n:'District',o:['KABIRDHAM']},
+ {n:'Remark',o:REMARKS,req:1}
+];
+let S={fields:[...DEF],rows:[],auto:true},edit=-1,dirty=false,broken=false,toastTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString('en-CA');
+
+function msg(t){
+  $('msg').textContent=t;
+  const toast=$('toast');
+  toast.textContent=t;
+  toast.style.display='block';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.style.display='none',3200);
+}
+
+function askConfirm(text,onYes){
+  $('modalTxt').textContent=text;
+  $('modalBg').classList.add('open');
+  const close=()=>{
+    $('modalBg').classList.remove('open');
+    $('modalYes').onclick=null;
+    $('modalNo').onclick=null;
+  };
+  $('modalYes').onclick=()=>{close();onYes();};
+  $('modalNo').onclick=close;
+}
+$('modalBg').onclick=e=>{if(e.target===$('modalBg'))$('modalNo').click()};
+
+function writeStore(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(S));
+    dirty=broken=false;
+    msg('✔ सेव हो गया: '+new Date().toLocaleTimeString());
+  }catch(e){
+    msg('⚠ सेव नहीं हुआ। बैकअप डाउनलोड कर लें।');
+  }
+}
+function save(){
+  if(broken){
+    askConfirm('पुराना सेव डेटा पढ़ा नहीं जा सका। उसके ऊपर नया डेटा सेव करें?',writeStore);
+    return;
+  }
+  writeStore();
+}
+function changed(){
+  dirty=true;
+  if(S.auto&&!broken)writeStore();
+  else msg('● सेव बाकी है');
+}
+
+function drawForm(){
+  const r=S.rows[edit]||{};
+  $('inputs').innerHTML=S.fields.map((f,i)=>{
+    const v=r[f.n]??'',a=`name="f${i}" ${f.req?'required':''}`;
+    const c=f.o
+      ?`<select ${a}>${(f.o.length>1?['',...f.o]:f.o).map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'-- चुनें --')}</option>`).join('')}</select>`
+      :`<input ${a} type="${esc(f.t||'text')}" value="${esc(v)}" ${f.t==='tel'?'pattern="[6-9][0-9]{9}" maxlength="10" title="10 अंकों का मोबाइल नंबर"':''}>`;
+    return `<label>${esc(f.n)}${c}</label>`;
+  }).join('');
+  $('saveBtn').textContent=edit<0?'ID जोड़ें':'अपडेट करें';
+}
+
+function drawTable(){
+  const q=$('search').value.toLowerCase();
+  $('table').innerHTML='<tr><th>S.no.</th>'+S.fields.map(f=>`<th>${esc(f.n)}</th>`).join('')+'<th>Action</th></tr>'+
+    S.rows.map((r,i)=>!q||S.fields.some(f=>String(r[f.n]??'').toLowerCase().includes(q))
+      ?`<tr><td>${i+1}</td>${S.fields.map(f=>`<td>${esc(r[f.n])}</td>`).join('')}<td><button type="button" onclick="editRow(${i})">Edit</button> <button type="button" class="del" onclick="delRow(${i})">Delete</button></td></tr>`:'').join('');
+  const count=k=>S.rows.filter(r=>r.Remark===k).length;
+  $('dash').innerHTML=[['कुल ID',S.rows.length],['आज की एंट्री',S.rows.filter(r=>r._d===today()).length],['In House',count(REMARKS[0])],['UCL',count(REMARKS[1])]]
+    .map(([l,v])=>`<section>${l}<b>${v}</b></section>`).join('');
+}
+
+function redraw(){
+  drawForm();drawTable();
+  $('delSel').innerHTML=S.fields.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('');
+}
+
+function commitRow(r){
+  if(edit<0)S.rows.push(r);else S.rows[edit]=r;
+  const wasEdit=edit>=0;
+  edit=-1;
+  changed();
+  redraw();
+  if(!S.auto||broken)msg(wasEdit?'✔ एंट्री अपडेट हो गई':'✔ नई एंट्री जुड़ गई');
+}
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const r=edit<0?{_d:today()}:{...S.rows[edit]};
+  S.fields.forEach((f,i)=>r[f.n]=e.target.elements['f'+i].value.trim());
+  const dup=S.rows.some((x,i)=>i!==edit&&['Email ID','Mobile no.'].some(k=>r[k]&&String(x[k]).toLowerCase()===r[k].toLowerCase()));
+  if(dup){
+    askConfirm('यह Email या Mobile पहले से दर्ज है। फिर भी सेव करें?',()=>commitRow(r));
+    return;
+  }
+  commitRow(r);
+};
+
+function editRow(i){edit=i;drawForm();$('form').scrollIntoView({behavior:'smooth'})}
+
+function delRow(i){
+  if(i<0||i>=S.rows.length)return;
+  askConfirm('क्या आप यह एंट्री हटाना चाहते हैं?',()=>{
+    S.rows.splice(i,1);
+    edit=-1;
+    changed();
+    redraw();
+    msg('✔ एंट्री हटा दी गई');
+  });
+}
+
+function addField(){
+  const n=$('fname').value.trim(),o=$('fopts').value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(!n)return msg('⚠ फ़ील्ड का नाम लिखें');
+  if(n==='_d'||S.fields.some(f=>f.n.toLowerCase()===n.toLowerCase()))return msg('⚠ यह फ़ील्ड पहले से है');
+  S.fields.push(DEF.find(f=>f.n===n)||(o.length?{n,o}:{n}));
+  $('fname').value=$('fopts').value='';
+  changed();redraw();
+  msg('✔ नया फ़ील्ड जुड़ गया');
+}
+
+function delField(){
+  const i=+$('delSel').value,f=S.fields[i];
+  if(!f)return;
+  askConfirm(`"${f.n}" फ़ील्ड हटाएँ?`,()=>{
+    S.fields.splice(i,1);
+    edit=-1;
+    changed();redraw();
+    msg('✔ फ़ील्ड हटा दिया गया');
+  });
+}
+
+async function excel(blankOnly=false){
+  if(!window.ExcelJS)return msg('⚠ Excel डाउनलोड के लिए इंटरनेट चालू करके पेज दोबारा खोलें।');
+  const isBlank=blankOnly||S.rows.length===0;
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('LMS ID');
+  ws.addRow(['S.no.',...S.fields.map(f=>f.n)]).font={bold:true};
+  ws.getColumn(1).width=8;
+
+  if(isBlank){
+    // ब्लैंक एक्सेल शीट: ड्रॉपडाउन और Lists शीट के साथ
+    const ls=wb.addWorksheet('Lists',{state:'hidden'});
+    const last=500;
+    let listCol=0;
+    S.fields.forEach((f,i)=>{
+      ws.getColumn(i+2).width=f.o?42:24;
+      if(!f.o||!f.o.length)return;
+      listCol++;
+      f.o.forEach((opt,idx)=>{ls.getCell(idx+1,listCol).value=opt});
+      const letter=ls.getColumn(listCol).letter;
+      const ref=`Lists!$${letter}$1:$${letter}$${f.o.length}`;
+      for(let n=2;n<=last;n++){
+        ws.getCell(n,i+2).dataValidation={type:'list',allowBlank:true,showErrorMessage:true,formulae:[ref]};
+      }
+    });
+    const buf=await wb.xlsx.writeBuffer();
+    dl(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`LMS_ID_Blank_${today()}.xlsx`);
+    msg('✔ ब्लैंक Excel (ड्रॉपडाउन सहित) डाउनलोड हो गई');
+  }else{
+    // एंट्री के बाद एक्सेल शीट: बिना किसी ड्रॉपडाउन या Lists सेक्शन के
+    S.rows.forEach((r,i)=>ws.addRow([i+1,...S.fields.map(f=>r[f.n]??'')]));
+    S.fields.forEach((f,i)=>{ws.getColumn(i+2).width=f.o?42:24});
+    const buf=await wb.xlsx.writeBuffer();
+    dl(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`LMS_ID_${today()}.xlsx`);
+    msg('✔ Excel (डेटा बिना ड्रॉपडाउन) डाउनलोड हो गई');
+  }
+}
+
+function csvCell(v){
+  const s=String(v??'');
+  return /[",\r\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;
+}
+function downloadCSV(){
+  const headers=['S.no.',...S.fields.map(f=>f.n)];
+  const lines=[headers.map(csvCell).join(',')];
+  S.rows.forEach((r,i)=>lines.push([i+1,...S.fields.map(f=>r[f.n]??'')].map(csvCell).join(',')));
+  dl(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}),`LMS_ID_${today()}.csv`);
+  msg('✔ CSV फ़ाइल डाउनलोड हो गई');
+}
+
+function dl(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function backup(){
+  dl(new Blob([JSON.stringify(S)],{type:'application/json'}),`LMS_ID_backup_${today()}.json`);
+  msg('✔ बैकअप डाउनलोड हो गया');
+}
+
+function caps(){
+  const K=['State','District','Remark'];
+  S.fields=S.fields.map(f=>K.includes(f.n)&&f.o?{...f,o:f.o.map(x=>x.toUpperCase())}:f);
+  S.rows.forEach(r=>K.forEach(k=>{if(r[k])r[k]=String(r[k]).toUpperCase()}));
+}
+
+function restore(input){
+  const file=input.files[0];input.value='';
+  if(!file)return;
+  file.text().then(t=>{
+    const d=JSON.parse(t);
+    if(!Array.isArray(d.fields)||!Array.isArray(d.rows))throw 0;
+    askConfirm('मौजूदा डेटा हटकर बैकअप का डेटा आएगा। जारी रखें?',()=>{
+      S=d;caps();edit=-1;broken=false;writeStore();
+      $('auto').checked=S.auto;redraw();
+    });
+  }).catch(()=>msg('⚠ यह सही बैकअप फ़ाइल नहीं है'));
+}
+
+try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}
+catch(e){broken=true;S.auto=false;msg('⚠ पुराना सेव डेटा नहीं पढ़ा जा सका। बैकअप रिस्टोर करें।')}
+caps();
+$('auto').checked=S.auto;
+$('auto').onchange=e=>{S.auto=e.target.checked;save()};
+window.onbeforeunload=()=>dirty?true:undefined;
+redraw();
+</script>
+</body>
+</html>
