@@ -1,412 +1,471 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b50">
-<meta name="description" content="DISTRICT E GOVERNANCE - Kabirdham District online services portal.">
-<title>DISTRICT E GOVERNANCE | Kabirdham</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LMS ID</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style>
-:root{
-  --navy:#102b50;--blue:#175ca8;--sky:#eaf3ff;--ink:#18283d;
-  --muted:#64748b;--line:#dce5ef;--white:#fff;--bg:#f4f7fb;
-  --shadow:0 12px 30px rgba(16,43,80,.09);
-}
+:root{--bg:#eef3f1;--card:#fff;--tx:#15251e;--line:#c9d6d0;--ac:#0b6b4f;--red:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#18221e;--tx:#e6eee9;--line:#33433b;--ac:#23815f;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
-.hero{background:linear-gradient(120deg,#102b50,#175ca8);color:white;padding:34px 20px 42px}
-.wrap{max-width:1120px;margin:auto}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px;border:1px solid #ffffff35}
-.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.82}
-h1{font-size:clamp(25px,4vw,38px);margin:7px 0 8px;line-height:1.2}
-.subtitle{margin:0;color:#dceaff;font-size:15px;line-height:1.6}
-.pill{border:1px solid #ffffff55;background:#ffffff14;padding:8px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
-main{max-width:1120px;margin:0 auto;padding:28px 20px 42px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
-.section-title{font-size:19px;font-weight:700}
-.count{font-size:13px;color:var(--muted)}
-.search{width:min(100%,310px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;font-size:14px;outline:none}
-.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #175ca81a}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:210px;transition:.18s ease;text-decoration:none;color:inherit}
-.card:hover{transform:translateY(-4px);border-color:#9bbce4;box-shadow:0 17px 35px rgba(16,43,80,.14)}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.icon{width:50px;height:50px;border-radius:15px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:25px}
-.tag{font-size:11px;color:#175ca8;background:#edf5ff;padding:6px 9px;border-radius:999px}
-.card h2{font-size:17px;margin:17px 0 7px}
-.card p{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 18px}
-.open{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:var(--blue);font-weight:700;font-size:13px}
-.arrow{font-size:20px}
-.empty{display:none;text-align:center;padding:30px;color:var(--muted);grid-column:1/-1}
-.note{margin-top:22px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--muted);font-size:12px;line-height:1.6}
-footer{text-align:center;color:#8190a3;font-size:12px;padding:0 20px 25px}
-
-.actw-group{margin-bottom:22px}
-.actw-summary{display:block;cursor:pointer;list-style:none;max-width:100%}
-.actw-summary::-webkit-details-marker{display:none}
-.actw-summary .open .arrow{transition:transform .2s ease}
-.actw-group[open] .actw-summary .open .arrow{transform:rotate(180deg)}
-.actw-sheets{margin-top:0;grid-column:1/-1}
-.sheet-picker-heading{margin:16px 0 12px;padding:14px 17px;border:1px solid var(--line);border-radius:14px;background:#edf5ff;display:flex;flex-direction:column;gap:4px;color:#173b63}
-.sheet-picker-heading strong{font-size:14px}
-.sheet-picker-heading span{font-size:12px;color:var(--muted)}
-.actw-sheets{padding:0 0 6px}
-/* ACTW/WDC open as separate inner portal views */
-.portal-group-grid.has-open{display:block}
-.portal-group-grid.has-open .actw-group:not([open]){display:none}
-.portal-group-grid .actw-group[open]{display:block;width:100%;margin:0}
-.actw-group[open]>.actw-summary{display:none}
-.inner-portal-toolbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 18px;padding:4px 0}
-.inner-portal-toolbar>span{font-size:20px;font-weight:700;color:#17324f}
-.back-portal{border:1px solid #d6e2ef;background:#fff;color:#245b91;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.back-portal:hover{background:#edf5ff}
-
-
-.portal-group-grid .actw-group[open]{grid-column:1/-1}
-
-
-/* Access gate */
-.login-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b1f3aee,#175ca8ee);backdrop-filter:blur(7px)}
-.login-panel{width:min(100%,410px);padding:32px 28px;background:#fff;border:1px solid #ffffff70;border-radius:22px;box-shadow:0 24px 70px #07172d55;text-align:center}
-.login-mark{width:58px;height:58px;margin:0 auto 15px;border-radius:17px;display:grid;place-items:center;background:#eaf3ff;color:#175ca8;font-size:29px}
-.login-panel h2{margin:0 0 8px;color:#102b50;font-size:23px}
-.login-panel p{margin:0 0 22px;color:#64748b;font-size:13px;line-height:1.6}
-.login-input{width:100%;padding:14px 15px;border:1px solid #dce5ef;border-radius:12px;font-size:16px;outline:none}
-.login-input:focus{border-color:#175ca8;box-shadow:0 0 0 3px #175ca81a}
-.login-btn{width:100%;margin-top:13px;padding:13px;border:0;border-radius:12px;background:#175ca8;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-.login-error{min-height:20px;margin-top:12px;color:#c62828;font-size:13px}
-body.locked{overflow:hidden}
-
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.hero{padding:25px 16px 32px}.pill{display:none}main{padding:22px 14px 30px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:185px;padding:18px}.toolbar{align-items:stretch}.search{width:100%}}
-
-
-
-
-.top-portals{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  align-items:stretch;
-  margin-top:8px;
-}
-.top-portals > .aadhaar-master,
-.top-portals > .sewa-top-card{
-  width:100%;
-  min-width:0;
-  box-sizing:border-box;
-  margin:0;
-}
-.top-portals > .aadhaar-master[open]{grid-column:1/-1}
-.top-portals > .sewa-top-card{min-height:210px}
-@media(max-width:700px){
-  .top-portals{grid-template-columns:1fr}
-}
-
+body{margin:0;padding:16px;background:var(--bg);color:var(--tx);font:15px system-ui,'Noto Sans Devanagari',sans-serif}
+main{max-width:1100px;margin:auto}
+header{background:var(--ac);color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:12px}
+h1{margin:0;font-size:26px}
+h2{margin:0 0 10px;font-size:17px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+#dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#dash section{border-top:4px solid var(--ac)}
+#dash b{display:block;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+input:not([type=checkbox]),select{display:block;width:100%;padding:8px;margin-top:3px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--tx);font:inherit}
+button{padding:8px 14px;border:0;border-radius:5px;background:var(--ac);color:#fff;font:inherit;cursor:pointer}
+button.del{background:var(--red)}
+button.sec{background:#5c6b64}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row>input:not([type=checkbox]),.row>select{width:auto;flex:1;min-width:180px;margin:0}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+#modalBg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+#modalBg.open{display:flex}
+#modalBox{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;max-width:420px;width:100%;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#modalBox p{margin:0 0 14px;line-height:1.45}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--tx);color:var(--card);padding:10px 14px;border-radius:6px;display:none;z-index:100;max-width:90vw;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 </style>
 </head>
-<body class="locked">
-<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <form class="login-panel" id="loginForm">
-    <div class="login-mark" aria-hidden="true">🔐</div>
-    <h2 id="loginTitle">DISTRICT E GOVERNANCE</h2>
-    <p>पोर्टल की सेवाएँ खोलने के लिए पासवर्ड दर्ज करें।</p>
-    <input class="login-input" id="portalPassword" type="password" placeholder="पासवर्ड दर्ज करें" autocomplete="current-password" required>
-    <button class="login-btn" type="submit">पोर्टल खोलें</button>
-    <div class="login-error" id="loginError" role="alert"></div>
-  </form>
-</div>
-<header class="hero">
-  <div class="wrap">
-    <div class="topline">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">⌂</div>
-        <div>
-          <div class="eyebrow">District E-Governance | Kabirdham</div>
-          <div style="font-weight:700;margin-top:3px">जिला ई-गवर्नेंस सोसायटी</div>
-        </div>
-      </div>
-      <div class="pill">एक स्थान · सभी सेवाएँ</div>
-    </div>
-    <h1>DISTRICT E GOVERNANCE</h1>
-    <p class="subtitle">कबीरधाम जिले की आधार संबंधी ऑनलाइन सेवाएँ — अपनी आवश्यक सेवा चुनें।</p>
-  </div>
-</header>
-
+<body>
 <main>
-  <section class="grid top-portals" id="topPortals">
-  <details class="aadhaar-master" id="aadhaarMaster">
-    <summary class="card actw-summary aadhaar-master-summary">
-      <div class="card-top"><div class="icon">🪪</div><span class="tag">सभी आधार सेवाएँ</span></div>
-      <h2>आधार पोर्टल</h2>
-      <p>आधार से संबंधित ऑनलाइन सेवा पोर्टल देखने के लिए यहाँ क्लिक करें।</p>
-      <div class="open"><span>आधार की सभी सेवाएँ देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
-    </summary>
-    <div class="aadhaar-master-content">
-  <div class="toolbar">
-    <div>
-      <div class="section-title">उपलब्ध सेवाएँ</div>
-      <div class="count">किसी भी कार्ड पर क्लिक करके संबंधित पोर्टल खोलें।</div>
-    </div>
-    <input id="search" class="search" type="search" placeholder="सेवा खोजें..." aria-label="सेवा खोजें">
-  </div>
+<header><h1>LMS ID</h1>जिला कबीरधाम, छत्तीसगढ़</header>
+<div id="dash"></div>
 
-  <section class="grid" id="services">
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/AADHAAR-UCL-WITH-LETTER/" target="_blank" rel="noopener noreferrer" data-search="aadhaar ucl letter आधार यूसीएल लेटर पत्र">
-      <div class="card-top"><div class="icon">📄</div><span class="tag">Service 01</span></div>
-      <h2>Aadhaar UCL with Letter</h2>
-      <p>आधार UCL से संबंधित पत्र एवं सेवा पोर्टल।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
+<section>
+<h2>नई एंट्री</h2>
+<form id="form">
+<div class="grid" id="inputs"></div>
+<div class="row">
+<button type="submit" id="saveBtn"></button>
+<button type="button" class="sec" onclick="edit=-1;drawForm()">फ़ॉर्म साफ़ करें</button>
+</div>
+</form>
+</section>
 
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/AADHAAR-OPERATOR-DETAILS-KABIRDHAM/" target="_blank" rel="noopener noreferrer" data-search="aadhaar operator details आधार ऑपरेटर विवरण">
-      <div class="card-top"><div class="icon">👤</div><span class="tag">Service 02</span></div>
-      <h2>Aadhaar Operator Details</h2>
-      <p>कबीरधाम जिले के आधार ऑपरेटरों का विवरण।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
+<section>
+<h2>सेव, Excel, CSV और बैकअप</h2>
+<div class="row">
+<label><input type="checkbox" id="auto"> ऑटो सेव</label>
+<button type="button" onclick="save()">सेव करें (मैनुअल)</button>
+<button type="button" onclick="excel(false)">Excel डाउनलोड</button>
+<button type="button" class="sec" onclick="excel(true)">ब्लैंक Excel (ड्रॉपडाउन)</button>
+<button type="button" onclick="$('impFile').click()">Excel इम्पोर्ट</button>
+<input id="impFile" type="file" accept=".xlsx,.csv" hidden onchange="importFile(this)">
+<button type="button" onclick="downloadCSV()">CSV डाउनलोड</button>
+<button type="button" onclick="backup()">बैकअप लें</button>
+<label>बैकअप रिस्टोर: <input type="file" accept=".json" onchange="restore(this)"></label>
+</div>
+<div id="msg" role="status" style="margin-top:8px"></div>
+</section>
 
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/ALL-PDF-/" target="_blank" rel="noopener noreferrer" data-search="all pdf documents pdf दस्तावेज फाइल">
-      <div class="card-top"><div class="icon">📚</div><span class="tag">Service 03</span></div>
-      <h2>All PDF Documents</h2>
-      <p>आवश्यक PDF दस्तावेजों एवं फाइलों का संग्रह।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
+<section>
+<h2>फ़ील्ड जोड़ें या हटाएँ</h2>
+<div class="row">
+<input id="fname" placeholder="नए फ़ील्ड का नाम">
+<input id="fopts" placeholder="ड्रॉप डाउन विकल्प, कॉमा से (वैकल्पिक)">
+<button type="button" onclick="addField()">फ़ील्ड जोड़ें</button>
+</div>
+<div class="row">
+<select id="delSel"></select>
+<button type="button" class="del" onclick="delField()">फ़ील्ड हटाएँ</button>
+</div>
+</section>
 
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/AADHAAR-INHOUSE-FORM/" target="_blank" rel="noopener noreferrer" data-search="aadhaar inhouse form आधार इनहाउस फॉर्म">
-      <div class="card-top"><div class="icon">📝</div><span class="tag">Service 04</span></div>
-      <h2>Aadhaar In-house Form</h2>
-      <p>आधार In-house प्रक्रिया से संबंधित फॉर्म।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
-
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/AADHAAR-UCL-FORM/" target="_blank" rel="noopener noreferrer" data-search="aadhaar ucl form आधार यूसीएल फॉर्म">
-      <div class="card-top"><div class="icon">📋</div><span class="tag">Service 05</span></div>
-      <h2>Aadhaar UCL Form</h2>
-      <p>आधार UCL से संबंधित फॉर्म एवं आवेदन।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
-
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/AADHAAR-SHIVIR-KABIRDHAM/" target="_blank" rel="noopener noreferrer" data-search="aadhaar shivir kabirdham आधार शिविर">
-      <div class="card-top"><div class="icon">🏕️</div><span class="tag">Service 06</span></div>
-      <h2>Aadhaar Shivir – Kabirdham</h2>
-      <p>कबीरधाम जिले के आधार शिविर से संबंधित पोर्टल।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
-
-    <a class="card" href="https://deveshsinghkshatriya-stack.github.io/LMS-ID/" target="_blank" rel="noopener noreferrer" data-search="lms id आधार पोर्टल lms">
-      <div class="card-top"><div class="icon">🪪</div><span class="tag">Service 07</span></div>
-      <h2>LMS ID Portal</h2>
-      <p>LMS ID से संबंधित पोर्टल।</p>
-      <div class="open"><span>सेवा खोलें</span><span class="arrow">↗</span></div>
-    </a>
-    <div class="empty" id="empty">कोई सेवा नहीं मिली। दूसरा नाम लिखकर खोजें।</div>
-  </section>
-    </div>
-  </details>
-    <a class="card sewa-top-card" href="https://deveshsinghkshatriya-stack.github.io/SEWA-SETU-OPERATOR-KABIRDHAM/" target="_blank" rel="noopener noreferrer" data-search="sewa setu operator kabirdham सेवा सेतु">
-      <div class="card-top"><div class="icon">🧾</div><span class="tag">SEWA SETU</span></div>
-      <h2>SEWA SETU</h2>
-      <p>कबीरधाम जिले का सेवा सेतु ऑपरेटर पोर्टल।</p>
-      <div class="open"><span>सेवा सेतु खोलें</span><span class="arrow">↗</span></div>
-    </a>
-    <a class="card sewa-top-card" href="https://deveshsinghkshatriya-stack.github.io/SEWA-SETU-PORTAL-SERVICE/" target="_blank" rel="noopener noreferrer" data-search="sewa setu portal service सेवा सेतु सेवा पोर्टल">
-      <div class="card-top"><div class="icon">🗂️</div><span class="tag">SEWA SETU · SERVICE</span></div>
-      <h2>SEWA SETU SERVICE PORTAL</h2>
-      <p>कबीरधाम जिले के सेवा सेतु से संबंधित सेवाओं एवं पोर्टल का लिंक।</p>
-      <div class="open"><span>सेवा पोर्टल खोलें</span><span class="arrow">↗</span></div>
-    </a>
-  </section>
-
-  <div style="margin:30px 0 14px">
-    <div class="section-title">अतिरिक्त पोर्टल</div>
-    <div class="count">अधिकृत Google Sheets देखने के लिए बॉक्स पर क्लिक करें।</div>
-  </div>
-  <div class="grid portal-group-grid">
-  <details class="actw-group" id="actwGroup">
-    <summary class="card actw-summary">
-      <div class="card-top"><div class="icon">📋</div><span class="tag">Google Sheets · 04</span></div>
-      <h2>ACTW आधार एंट्री</h2>
-      <p>पंडरिया, बोड़ला, सहसपुर लोहारा और मास्टर डेटा ACTW की आधार एंट्री शीट यहाँ उपलब्ध हैं।</p>
-      <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
-    </summary>
-    <div class="inner-portal-toolbar">
-      <button type="button" class="back-portal" data-back="actwGroup">← मुख्य पोर्टल पर वापस जाएँ</button>
-      <span>ACTW आधार एंट्री</span>
-    </div>
-    <div class="sheet-picker-heading">
-      <strong>ACTW आधार एंट्री — शीट चुनें</strong>
-      <span>किसी शीट कार्ड पर क्लिक करने से Google Sheet खुलेगी।</span>
-    </div>
-    <section class="grid actw-sheets" id="sheets">
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1arHsZuWqKt67FoQxh_bMtP24o9ELu0CxEWp8SPqMtUI/edit?gid=898672726#gid=898672726" target="_blank" rel="noopener noreferrer" data-search="pandariya pvtg actw google sheet 01">
-        <div class="card-top"><div class="icon">📊</div><span class="tag">Google Sheet 01</span></div>
-        <h2>PANDARIYA PVTG ACTW</h2>
-        <p>पंडरिया की ACTW आधार एंट्री Google Sheet।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1KVcjTUvJtjj5FgKXOP6xnb9B9941bbq0OI3oBK1apo8/edit?gid=1386134643#gid=1386134643" target="_blank" rel="noopener noreferrer" data-search="bodla pvtg actw google sheet 02">
-        <div class="card-top"><div class="icon">📈</div><span class="tag">Google Sheet 02</span></div>
-        <h2>BODLA PVTG ACTW</h2>
-        <p>बोड़ला की ACTW आधार एंट्री Google Sheet।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1o9s8WuGC-3BXvgvC-YdJR9bdSrVNHz_6bjuJPeWkW7Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer" data-search="sahaspur lohara pvtg entry actw google sheet 03">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">Google Sheet 03</span></div>
-        <h2>SAHASPUR LOHARA PVTG ENTRY</h2>
-        <p>सहसपुर लोहारा क्षेत्र की ACTW आधार एंट्री Google Sheet।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1e_7bxQzT0yIHvWT3uuvPGrI4xivKcZVmKOt7BefgT1w/edit?gid=1706894298#gid=1706894298" target="_blank" rel="noopener noreferrer" data-search="master data actw google sheet 04">
-        <div class="card-top"><div class="icon">🗂️</div><span class="tag">Google Sheet 04</span></div>
-        <h2>मास्टर डेटा ACTW</h2>
-        <p>ACTW का मास्टर डेटा Google Sheet।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-    </section>
-  </details>
-
-
-  <details class="actw-group" id="wdcGroup">
-    <summary class="card actw-summary">
-      <div class="card-top"><div class="icon">🗂️</div><span class="tag">Google Sheets · 09</span></div>
-      <h2>WDC AADHAAR ENTRY</h2>
-      <p>WDC Master Data और विभिन्न क्षेत्रों की आधार एंट्री शीट देखने के लिए क्लिक करें।</p>
-      <div class="open"><span>शीट देखने के लिए क्लिक करें</span><span class="arrow">⌄</span></div>
-    </summary>
-    <div class="inner-portal-toolbar">
-      <button type="button" class="back-portal" data-back="wdcGroup">← मुख्य पोर्टल पर वापस जाएँ</button>
-      <span>WDC AADHAAR ENTRY</span>
-    </div>
-    <div class="sheet-picker-heading">
-      <strong>WDC आधार एंट्री — शीट चुनें</strong>
-      <span>अपना क्षेत्र चुनें; संबंधित Google Sheet नए टैब में खुलेगी।</span>
-    </div>
-    <section class="grid actw-sheets" id="wdcSheets">
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1Gc2e8dYOnl-J_gfH663a0987AVA6DPwDa3_z9sc8Z_k/edit?gid=306835211#gid=306835211" target="_blank" rel="noopener noreferrer" data-search="wdc master data">
-        <div class="card-top"><div class="icon">📊</div><span class="tag">WDC · Master</span></div>
-        <h2>WCD MASTER DATA</h2><p>WDC की मास्टर डेटा Google Sheet।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/16zoaTpFZXdNaXqsuWKCEFhWBGPmc_Wa0clxkGrja6cQ/edit?gid=833851910#gid=833851910" target="_blank" rel="noopener noreferrer" data-search="shahspur lohara wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>SHAHSPUR LOHARA</h2><p>शाहपुर-लोहारा क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1BD-frr85j9xTAQVa45aZW2E-6VcqT4KWSL_1QatsJ5g/edit?gid=635005811#gid=635005811" target="_blank" rel="noopener noreferrer" data-search="bodla wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>BODLA</h2><p>बोड़ला क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1aSOPvIfAPTxMytwWfMUT8Agq2s1opI71OOA6cHsPwlM/edit?gid=2024346380#gid=2024346380" target="_blank" rel="noopener noreferrer" data-search="chilphi wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>CHILPHI</h2><p>चिल्फी क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1rcKknJjnfh341sv8m6FoXpSHPdDuMy5blPHxiuH6DME/edit?gid=1028946292#gid=1028946292" target="_blank" rel="noopener noreferrer" data-search="dashrangpur wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>DASHRANGPUR</h2><p>दशरंगपुर क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1yVMKaraJSXWSnzcMW4qk1OeZvGILTbOAO_U0wlc-RCY/edit?gid=1399880936#gid=1399880936" target="_blank" rel="noopener noreferrer" data-search="kawardha wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>KAWARDHA</h2><p>कवर्धा क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1FuNthwFhhRA0AosrUl07hOrjhnrxz8ojtNOtLrOwDs8/edit?gid=1536320527#gid=1536320527" target="_blank" rel="noopener noreferrer" data-search="pandariya wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>PANDARIYA</h2><p>पंडरिया क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1JYLrTgidBRGb-8CpdsRCRKpS4GTQrwtRRyRM_uBgpHM/edit?gid=1299939385#gid=1299939385" target="_blank" rel="noopener noreferrer" data-search="taregaon jungle wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>TAREGAON JUNGLE</h2><p>तरेगांव जंगल क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1HWbmoFYi2m-_HIzWTFk04GVchjmk7bx-t8EzXABBF5A/edit?gid=789478135#gid=789478135" target="_blank" rel="noopener noreferrer" data-search="kunda wdc aadhaar">
-        <div class="card-top"><div class="icon">📍</div><span class="tag">WDC Entry</span></div>
-        <h2>KUNDA</h2><p>कुंडा क्षेत्र की आधार एंट्री शीट।</p>
-        <div class="open"><span>शीट खोलें</span><span class="arrow">↗</span></div>
-      </a>
-    </section>
-  </details>
-  </div>
-
-
-
-
-  <div class="note">
-    <strong>सूचना:</strong> यह मुख्य सेवा-सूची पोर्टल है। प्रत्येक सेवा अपने अलग GitHub Pages लिंक पर खुलेगी। मूल छह पोर्टल स्वतंत्र रहेंगे और उनमें कोई बदलाव नहीं होगा।
-  </div>
+<section>
+<h2>ID सूची</h2>
+<input id="search" placeholder="नाम, ईमेल या मोबाइल से खोजें" oninput="drawTable()">
+<div class="wrap"><table id="table"></table></div>
+</section>
 </main>
-<footer>DISTRICT E GOVERNANCE · Kabirdham, Chhattisgarh</footer>
+
+<div id="modalBg" role="dialog" aria-modal="true">
+  <div id="modalBox">
+    <p id="modalTxt"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:0">
+      <button type="button" class="sec" id="modalNo">रद्द करें</button>
+      <button type="button" class="del" id="modalYes">हाँ, जारी रखें</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
 <script>
-/*
-  Basic front-end password gate only.
-  This password is visible in the page source and is NOT secure authentication.
-*/
-const PORTAL_PASSWORD = 'Devesh@1988';
-const loginForm = document.getElementById('loginForm');
-const passwordInput = document.getElementById('portalPassword');
-const loginError = document.getElementById('loginError');
-const loginOverlay = document.getElementById('loginOverlay');
+const KEY='lms_id_v1';
+const REMARKS=['IN HOUSE OPERATOR RECERTIFICATION','UCL OPERATOR RECERTIFICATION'];
+const DEF=[
+ {n:'First Name',req:1},
+ {n:'Last Name'},
+ {n:'Email ID',t:'email',req:1},
+ {n:'Mobile no.',t:'tel',req:1},
+ {n:'State',o:['CHHATTISGARH']},
+ {n:'District',o:['KABIRDHAM']},
+ {n:'Remark',o:REMARKS,req:1}
+];
+let S={fields:[...DEF],rows:[],auto:true},edit=-1,dirty=false,broken=false,toastTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString('en-CA');
 
-if (sessionStorage.getItem('districtEgovAccess') === 'granted') {
-  loginOverlay.style.display = 'none';
-  document.body.classList.remove('locked');
+function msg(t){
+  $('msg').textContent=t;
+  const toast=$('toast');
+  toast.textContent=t;
+  toast.style.display='block';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.style.display='none',3500);
 }
-loginForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (passwordInput.value === PORTAL_PASSWORD) {
-    sessionStorage.setItem('districtEgovAccess', 'granted');
-    loginOverlay.style.display = 'none';
-    document.body.classList.remove('locked');
-    loginError.textContent = '';
-  } else {
-    loginError.textContent = 'गलत पासवर्ड। कृपया दोबारा प्रयास करें।';
-    passwordInput.value = '';
-    passwordInput.focus();
+
+function askConfirm(text,onYes){
+  $('modalTxt').textContent=text;
+  $('modalBg').classList.add('open');
+  const close=()=>{
+    $('modalBg').classList.remove('open');
+    $('modalYes').onclick=null;
+    $('modalNo').onclick=null;
+  };
+  $('modalYes').onclick=()=>{close();onYes();};
+  $('modalNo').onclick=close;
+}
+$('modalBg').onclick=e=>{if(e.target===$('modalBg'))$('modalNo').click()};
+
+function writeStore(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(S));
+    dirty=broken=false;
+    msg('✔ सेव हो गया: '+new Date().toLocaleTimeString());
+  }catch(e){
+    msg('⚠ सेव नहीं हुआ। बैकअप डाउनलोड कर लें।');
   }
-});
+}
+function save(){
+  if(broken){
+    askConfirm('पुराना सेव डेटा पढ़ा नहीं जा सका। उसके ऊपर नया डेटा सेव करें?',writeStore);
+    return;
+  }
+  writeStore();
+}
+function changed(){
+  dirty=true;
+  if(S.auto&&!broken)writeStore();
+  else msg('● सेव बाकी है');
+}
 
+function drawForm(){
+  const r=S.rows[edit]||{};
+  $('inputs').innerHTML=S.fields.map((f,i)=>{
+    const v=r[f.n]??'',a=`name="f${i}" ${f.req?'required':''}`;
+    const c=f.o
+      ?`<select ${a}>${(f.o.length>1?['',...f.o]:f.o).map(o=>`<option value="${esc(o)}" ${o===v?'selected':''}>${esc(o||'-- चुनें --')}</option>`).join('')}</select>`
+      :`<input ${a} type="${esc(f.t||'text')}" value="${esc(v)}" ${f.t==='tel'?'pattern="[6-9][0-9]{9}" maxlength="10" title="10 अंकों का मोबाइल नंबर"':''}>`;
+    return `<label>${esc(f.n)}${c}</label>`;
+  }).join('');
+  $('saveBtn').textContent=edit<0?'ID जोड़ें':'अपडेट करें';
+}
 
-// Make ACTW/WDC behave like separate pages instead of expanding below the parent card.
-const portalGrid = document.querySelector('.portal-group-grid');
-const portalDetails = [...document.querySelectorAll('#actwGroup, #wdcGroup')];
-portalDetails.forEach(portal => {
-  portal.addEventListener('toggle', () => {
-    const opened = portalDetails.find(item => item.open);
-    portalGrid.classList.toggle('has-open', Boolean(opened));
-    if (opened) {
-      portalDetails.forEach(item => { if (item !== opened) item.open = false; });
-      opened.scrollIntoView({behavior:'smooth', block:'start'});
+function drawTable(){
+  const q=$('search').value.toLowerCase();
+  $('table').innerHTML='<tr><th>S.no.</th>'+S.fields.map(f=>`<th>${esc(f.n)}</th>`).join('')+'<th>Action</th></tr>'+
+    S.rows.map((r,i)=>!q||S.fields.some(f=>String(r[f.n]??'').toLowerCase().includes(q))
+      ?`<tr><td>${i+1}</td>${S.fields.map(f=>`<td>${esc(r[f.n])}</td>`).join('')}<td><button type="button" onclick="editRow(${i})">Edit</button> <button type="button" class="del" onclick="delRow(${i})">Delete</button></td></tr>`:'').join('');
+  const count=k=>S.rows.filter(r=>r.Remark===k).length;
+  $('dash').innerHTML=[['कुल ID',S.rows.length],['आज की एंट्री',S.rows.filter(r=>r._d===today()).length],['In House',count(REMARKS[0])],['UCL',count(REMARKS[1])]]
+    .map(([l,v])=>`<section>${l}<b>${v}</b></section>`).join('');
+}
+
+function redraw(){
+  drawForm();drawTable();
+  $('delSel').innerHTML=S.fields.map((f,i)=>`<option value="${i}">${esc(f.n)}</option>`).join('');
+}
+
+function commitRow(r){
+  if(edit<0)S.rows.push(r);else S.rows[edit]=r;
+  const wasEdit=edit>=0;
+  edit=-1;
+  changed();
+  redraw();
+  if(!S.auto||broken)msg(wasEdit?'✔ एंट्री अपडेट हो गई':'✔ नई एंट्री जुड़ गई');
+}
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const r=edit<0?{_d:today()}:{...S.rows[edit]};
+  S.fields.forEach((f,i)=>r[f.n]=e.target.elements['f'+i].value.trim());
+  const dup=S.rows.some((x,i)=>i!==edit&&['Email ID','Mobile no.'].some(k=>r[k]&&String(x[k]).toLowerCase()===r[k].toLowerCase()));
+  if(dup){
+    askConfirm('यह Email या Mobile पहले से दर्ज है। फिर भी सेव करें?',()=>commitRow(r));
+    return;
+  }
+  commitRow(r);
+};
+
+function editRow(i){edit=i;drawForm();$('form').scrollIntoView({behavior:'smooth'})}
+
+function delRow(i){
+  if(i<0||i>=S.rows.length)return;
+  askConfirm('क्या आप यह एंट्री हटाना चाहते हैं?',()=>{
+    S.rows.splice(i,1);
+    edit=-1;
+    changed();
+    redraw();
+    msg('✔ एंट्री हटा दी गई');
+  });
+}
+
+function addField(){
+  const n=$('fname').value.trim(),o=$('fopts').value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(!n)return msg('⚠ फ़ील्ड का नाम लिखें');
+  if(n==='_d'||S.fields.some(f=>f.n.toLowerCase()===n.toLowerCase()))return msg('⚠ यह फ़ील्ड पहले से है');
+  S.fields.push(DEF.find(f=>f.n===n)||(o.length?{n,o}:{n}));
+  $('fname').value=$('fopts').value='';
+  changed();redraw();
+  msg('✔ नया फ़ील्ड जुड़ गया');
+}
+
+function delField(){
+  const i=+$('delSel').value,f=S.fields[i];
+  if(!f)return;
+  askConfirm(`"${f.n}" फ़ील्ड हटाएँ?`,()=>{
+    S.fields.splice(i,1);
+    edit=-1;
+    changed();redraw();
+    msg('✔ फ़ील्ड हटा दिया गया');
+  });
+}
+
+async function excel(blankOnly=false){
+  if(!window.ExcelJS)return msg('⚠ Excel डाउनलोड के लिए इंटरनेट चालू करके पेज दोबारा खोलें।');
+  const isBlank=blankOnly||S.rows.length===0;
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('LMS ID');
+  ws.addRow(['S.no.',...S.fields.map(f=>f.n)]).font={bold:true};
+  ws.getColumn(1).width=8;
+
+  if(isBlank){
+    const ls=wb.addWorksheet('Lists',{state:'hidden'});
+    const last=500;
+    let listCol=0;
+    S.fields.forEach((f,i)=>{
+      ws.getColumn(i+2).width=f.o?42:24;
+      if(!f.o||!f.o.length)return;
+      listCol++;
+      f.o.forEach((opt,idx)=>{ls.getCell(idx+1,listCol).value=opt});
+      const letter=ls.getColumn(listCol).letter;
+      const ref=`Lists!$${letter}$1:$${letter}$${f.o.length}`;
+      for(let n=2;n<=last;n++){
+        ws.getCell(n,i+2).dataValidation={type:'list',allowBlank:true,showErrorMessage:true,formulae:[ref]};
+      }
+    });
+    const buf=await wb.xlsx.writeBuffer();
+    dl(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`LMS_ID_Blank_${today()}.xlsx`);
+    msg('✔ ब्लैंक Excel (ड्रॉपडाउन सहित) डाउनलोड हो गई');
+  }else{
+    S.rows.forEach((r,i)=>ws.addRow([i+1,...S.fields.map(f=>r[f.n]??'')]));
+    S.fields.forEach((f,i)=>{ws.getColumn(i+2).width=f.o?42:24});
+    const buf=await wb.xlsx.writeBuffer();
+    dl(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`LMS_ID_${today()}.xlsx`);
+    msg('✔ Excel (डेटा बिना ड्रॉपडाउन) डाउनलोड हो गई');
+  }
+}
+
+function cellVal(cell){
+  const v=cell?.value;
+  if(v===null||v===undefined)return '';
+  if(typeof v==='object'){
+    if(v instanceof Date)return v.toLocaleDateString('en-CA');
+    if(v.error)return '';
+    if(Array.isArray(v.richText))return v.richText.map(x=>x.text||'').join('').trim();
+    if(v.text!==undefined)return String(v.text).trim();
+    if(v.result!==undefined)return v.result instanceof Date?v.result.toLocaleDateString('en-CA'):String(v.result).trim();
+  }
+  return String(v).trim();
+}
+
+function parseCSV(text){
+  const rows=[];let row=[],cur='',q=false;
+  text=text.replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'&&text[i+1]==='"'){cur+='"';i++;}
+      else if(c==='"'){q=false;}
+      else cur+=c;
+    }else{
+      if(c==='"')q=true;
+      else if(c===','){row.push(cur.trim());cur='';}
+      else if(c==='\r'||c==='\n'){
+        if(c==='\r'&&text[i+1]==='\n')i++;
+        row.push(cur.trim());
+        if(row.some(Boolean))rows.push(row);
+        row=[];cur='';
+      }else cur+=c;
     }
-  });
-});
-document.querySelectorAll('.back-portal').forEach(button => {
-  button.addEventListener('click', () => {
-    const portal = document.getElementById(button.dataset.back);
-    portal.open = false;
-    portalGrid.classList.remove('has-open');
-    portal.scrollIntoView({behavior:'smooth', block:'center'});
-  });
-});
+  }
+  row.push(cur.trim());
+  if(row.some(Boolean))rows.push(row);
+  return rows;
+}
 
-const search = document.getElementById('search');
-const cards = [...document.querySelectorAll('.card')];
-const empty = document.getElementById('empty');
-search.addEventListener('input', () => {
-  const q = search.value.trim().toLowerCase();
-  let visible = 0;
-  cards.forEach(card => {
-    const match = (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(q);
-    card.style.display = match ? 'flex' : 'none';
-    if (match) visible++;
+function finishImport(rows){
+  if(!rows.length)return msg('⚠ फ़ाइल में कोई डेटा एंट्री नहीं मिली।');
+  const existingEmails=new Set(S.rows.map(x=>String(x['Email ID']||'').trim().toLowerCase()).filter(Boolean));
+  const existingMobiles=new Set(S.rows.map(x=>String(x['Mobile no.']||'').trim().toLowerCase()).filter(Boolean));
+  const fresh=[];
+  rows.forEach(r=>{
+    const em=String(r['Email ID']||'').trim().toLowerCase();
+    const mo=String(r['Mobile no.']||'').trim().toLowerCase();
+    if((em&&existingEmails.has(em))||(mo&&existingMobiles.has(mo)))return;
+    if(em)existingEmails.add(em);
+    if(mo)existingMobiles.add(mo);
+    fresh.push(r);
   });
-  empty.style.display = visible ? 'none' : 'block';
-});
+  const dupCount=rows.length-fresh.length;
+
+  const addRows=list=>{
+    S.rows.push(...list);
+    edit=-1;
+    changed();
+    redraw();
+    msg(`✔ ${list.length} एंट्री इम्पोर्ट हो गईं`);
+  };
+
+  if(dupCount===0){
+    addRows(rows);
+  }else if(fresh.length>0){
+    askConfirm(`${rows.length} एंट्री मिलीं, जिनमें ${dupCount} Email/Mobile पहले से मौजूद हैं। डुप्लीकेट छोड़कर ${fresh.length} नई एंट्री जोड़ें?`,()=>addRows(fresh));
+  }else{
+    askConfirm(`फ़ाइल की सभी ${rows.length} एंट्री (Email/Mobile) पहले से मौजूद हैं। फिर भी दोबारा जोड़ें?`,()=>addRows(rows));
+  }
+}
+
+async function importFile(input){
+  const file=input.files[0];input.value='';
+  if(!file)return;
+  const name=file.name.toLowerCase();
+  try{
+    if(name.endsWith('.csv')){
+      const grid=parseCSV(await file.text());
+      if(grid.length<2)return msg('⚠ CSV फ़ाइल में कोई डेटा एंट्री नहीं मिली।');
+      const colMap=[];
+      grid[0].forEach((h,idx)=>{
+        const k=h.trim().toLowerCase();
+        if(!k||k==='s.no.'||k==='s.no'||k==='sno')return;
+        const f=S.fields.find(x=>x.n.toLowerCase().trim()===k);
+        if(f)colMap.push({idx,field:f});
+      });
+      if(!colMap.length)return msg('⚠ CSV के कॉलम फ़ॉर्म के फ़ील्ड से मेल नहीं खाते।');
+      const rows=[];
+      for(let r=1;r<grid.length;r++){
+        const obj={_d:today()};let hasData=false;
+        colMap.forEach(({idx,field})=>{
+          let val=String(grid[r][idx]??'').trim();
+          if(['State','District','Remark'].includes(field.n)&&val)val=val.toUpperCase();
+          if(val)hasData=true;
+          obj[field.n]=val;
+        });
+        if(!hasData)continue;
+        S.fields.forEach(f=>{if(obj[f.n]===undefined)obj[f.n]='';});
+        rows.push(obj);
+      }
+      finishImport(rows);
+      return;
+    }
+
+    if(!window.ExcelJS)return msg('⚠ Excel इम्पोर्ट के लिए इंटरनेट चालू करके पेज दोबारा खोलें।');
+    const wb=new ExcelJS.Workbook();
+    await wb.xlsx.load(await file.arrayBuffer());
+    const ws=wb.getWorksheet('LMS ID')||wb.worksheets.find(s=>s.state!=='hidden')||wb.worksheets[0];
+    if(!ws)return msg('⚠ Excel फ़ाइल में कोई शीट नहीं मिली।');
+
+    const colMap=[];
+    ws.getRow(1).eachCell((cell,colNumber)=>{
+      const k=cellVal(cell).toLowerCase();
+      if(!k||k==='s.no.'||k==='s.no'||k==='sno')return;
+      const f=S.fields.find(x=>x.n.toLowerCase().trim()===k);
+      if(f)colMap.push({col:colNumber,field:f});
+    });
+    if(!colMap.length)return msg('⚠ Excel के कॉलम (Header) फ़ॉर्म के फ़ील्ड से मेल नहीं खाते।');
+
+    const rows=[];
+    for(let r=2;r<=ws.rowCount;r++){
+      const row=ws.getRow(r);
+      const obj={_d:today()};let hasData=false;
+      colMap.forEach(({col,field})=>{
+        let val=cellVal(row.getCell(col));
+        if(['State','District','Remark'].includes(field.n)&&val)val=val.toUpperCase();
+        if(val)hasData=true;
+        obj[field.n]=val;
+      });
+      if(!hasData)continue;
+      S.fields.forEach(f=>{if(obj[f.n]===undefined)obj[f.n]='';});
+      rows.push(obj);
+    }
+    finishImport(rows);
+  }catch(e){
+    msg('⚠ फ़ाइल पढ़ी नहीं जा सकी। सही .xlsx या .csv फ़ाइल चुनें।');
+  }
+}
+
+function csvCell(v){
+  const s=String(v??'');
+  return /[",\r\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;
+}
+function downloadCSV(){
+  const headers=['S.no.',...S.fields.map(f=>f.n)];
+  const lines=[headers.map(csvCell).join(',')];
+  S.rows.forEach((r,i)=>lines.push([i+1,...S.fields.map(f=>r[f.n]??'')].map(csvCell).join(',')));
+  dl(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}),`LMS_ID_${today()}.csv`);
+  msg('✔ CSV फ़ाइल डाउनलोड हो गई');
+}
+
+function dl(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function backup(){
+  dl(new Blob([JSON.stringify(S)],{type:'application/json'}),`LMS_ID_backup_${today()}.json`);
+  msg('✔ बैकअप डाउनलोड हो गया');
+}
+
+function caps(){
+  const K=['State','District','Remark'];
+  S.fields=S.fields.map(f=>K.includes(f.n)&&f.o?{...f,o:f.o.map(x=>x.toUpperCase())}:f);
+  S.rows.forEach(r=>K.forEach(k=>{if(r[k])r[k]=String(r[k]).toUpperCase()}));
+}
+
+function restore(input){
+  const file=input.files[0];input.value='';
+  if(!file)return;
+  file.text().then(t=>{
+    const d=JSON.parse(t);
+    if(!Array.isArray(d.fields)||!Array.isArray(d.rows))throw 0;
+    askConfirm('मौजूदा डेटा हटकर बैकअप का डेटा आएगा। जारी रखें?',()=>{
+      S=d;caps();edit=-1;broken=false;writeStore();
+      $('auto').checked=S.auto;redraw();
+    });
+  }).catch(()=>msg('⚠ यह सही बैकअप फ़ाइल नहीं है'));
+}
+
+try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}
+catch(e){broken=true;S.auto=false;msg('⚠ पुराना सेव डेटा नहीं पढ़ा जा सका। बैकअप रिस्टोर करें।')}
+caps();
+$('auto').checked=S.auto;
+$('auto').onchange=e=>{S.auto=e.target.checked;save()};
+window.onbeforeunload=()=>dirty?true:undefined;
+redraw();
 </script>
 </body>
 </html>
